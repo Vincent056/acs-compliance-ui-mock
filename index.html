@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>ROX-35712 — Compliance scan status UI mock</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: "RedHatText", helvetica, arial, sans-serif;
+                background: #f2f2f2;
+                color: #151515;
+            }
+            main {
+                max-width: 720px;
+                margin: 48px auto;
+                background: #fff;
+                border-radius: 8px;
+                padding: 32px 40px;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+            }
+            h1 { font-size: 24px; margin: 0 0 8px 0; }
+            p.sub { color: #4d4d4d; margin: 0 0 24px 0; }
+            a.card {
+                display: block;
+                border: 1px solid #d2d2d2;
+                border-radius: 8px;
+                padding: 16px 20px;
+                margin-bottom: 14px;
+                text-decoration: none;
+                color: inherit;
+            }
+            a.card:hover { border-color: #0066cc; }
+            a.card b { color: #0066cc; }
+            a.card span { display: block; font-size: 14px; color: #4d4d4d; margin-top: 4px; }
+            footer { font-size: 12px; color: #8a8d90; margin-top: 24px; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Display Incomplete and Failed Compliance Scan Statuses in UI</h1>
+            <p class="sub">
+                Interactive mock-ups for
+                <a href="https://redhat.atlassian.net/browse/ROX-35712">ROX-35712</a>, rendered
+                from the real ACS UI components (PatternFly 6).
+            </p>
+            <a class="card" href="./mock-before.html">
+                <b>Current behavior (the problem)</b>
+                <span>
+                    Clusters whose scans failed, timed out, or went stale are silently dropped
+                    from Compliance &gt; Coverage — only 3 of 6 clusters remain.
+                </span>
+            </a>
+            <a class="card" href="./mock.html">
+                <b>Proposed fix (interactive)</b>
+                <span>
+                    All 6 clusters retained with a new Scan status column. Click the Failed /
+                    Incomplete / Stale labels to see the root-cause errors from the Compliance
+                    Operator.
+                </span>
+            </a>
+            <a class="card" href="./storybook/">
+                <b>Storybook</b>
+                <span>
+                    Component states in isolation: proposed table, current table, popover open,
+                    and the four scan-status labels.
+                </span>
+            </a>
+            <footer>
+                Mock-up only — not an actual product screenshot. UI code vendored from
+                stackrox/stackrox (Apache-2.0); see the repository README for provenance.
+            </footer>
+        </main>
+    </body>
+</html>
